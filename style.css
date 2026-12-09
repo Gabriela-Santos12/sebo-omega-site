@@ -149,6 +149,16 @@ header {
   padding: 8px 16px;
     border-radius: 4px;
 }
+/* BOTÃO SANDUÍCHE (escondido no computador) */
+.botao-menu {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 32px;
+    color: var(--cor-preto);
+    cursor: pointer;
+}
+
 .botoeshero{
   
     display:flex;
@@ -1023,19 +1033,30 @@ footer{
 @media (max-width:768px){
 
 /* MENU */
+/* MENU */
 
 .header-container{
     padding:15px;
 }
 
 .navbar{
-    flex-direction:column;
-    gap:20px;
+    flex-wrap:wrap;          /* deixa o menu ir para a linha de baixo */
+}
+
+.botao-menu{
+    display:block;           /* o botão aparece no celular */
 }
 
 .menu{
+    display:none;            /* menu escondido */
     flex-direction:column;
+    width:100%;              /* ocupa a linha inteira embaixo da logo */
     gap:15px;
+    padding-top:20px;
+}
+
+.menu.ativo{
+    display:flex;            /* menu aparece quando tem a classe "ativo" */
 }
 
 /* HERO */
